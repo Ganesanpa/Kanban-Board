@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+       <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f7f8fa" />
+    <title>Kanban Board</title>
+        <meta
+      name="description"
+      content="A fast, simple Kanban board to organize tasks, track priorities and keep your workflow moving. Free, with your data stored in your browser."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Kanban" />
+    <meta property="og:title" content="Kanban: Organize Your Work. Simplify Your Workflow." />
+    <meta
+      property="og:description"
+      content="A fast, simple Kanban board with drag and drop, priorities, labels, filters and dark mode. Free, and your data stays in your browser."
+    />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Kanban: Organize Your Work. Simplify Your Workflow." />
+    <!--
+      Runs before anything renders, so the page never flashes the wrong theme.
+      It reads the same key and format that themeStore.ts writes
+      ({"state":{"theme":"dark"},"version":1}) and must stay in sync with it.
+    -->
+    <script>
+      (function () {
+        try {
+          var theme = 'system'
+          var raw = localStorage.getItem('kanban-theme')
+          if (raw) {
+            var saved = JSON.parse(raw).state.theme
+            if (saved === 'light' || saved === 'dark' || saved === 'system') theme = saved
+          }
+          var dark =
+            theme === 'dark' ||
+            (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)
+          document.documentElement.classList.toggle('dark', dark)
+          var meta = document.querySelector('meta[name="theme-color"]')
+          if (meta) meta.setAttribute('content', dark ? '#0b0d12' : '#f7f8fa')
+        } catch (e) {
+          /* Storage unavailable or malformed: fall back to the light theme. */
+        }
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
