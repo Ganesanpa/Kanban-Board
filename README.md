@@ -9,7 +9,7 @@ Drag-and-drop boards, filters, undo, dark mode, and your data stays in your brow
 
 [**Live Demo**](YOUR-LIVE-URL) · [Features](#features) · [Architecture](#architecture) · [Getting Started](#getting-started)
 
-![CI](https://github.com/YOUR-USERNAME/kanban-board/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/Ganesanpa/kanban-board/actions/workflows/ci.yml/badge.svg)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-61dafb?logo=react&logoColor=black)
 ![Vite](https://img.shields.io/badge/Vite-646cff?logo=vite&logoColor=white)
@@ -75,7 +75,7 @@ Kanban Board is a portfolio-grade productivity app inspired by tools like Linear
 ### Boards Page
 
 <div align="center">
-<img src="docs/BoardsPage.png" alt="Kanban Boards Page" width="100%" />
+<img src="doc/BoardsPage.png" alt="Kanban Boards Page" width="100%" />
 </div>
 
 ### Task Management
