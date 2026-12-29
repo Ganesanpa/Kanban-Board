@@ -17,7 +17,7 @@ Drag-and-drop boards, filters, undo, dark mode, and your data stays in your brow
 ![Tests](https://img.shields.io/badge/tests-180%2B-success)
 ![Accessibility](https://img.shields.io/badge/a11y-axe_tested-success)
 
-![Landing page](docs/LandingPage.png)
+![Landing page](doc/LandingPage.png)
 
 </div>
 
@@ -63,13 +63,13 @@ Kanban Board is a portfolio-grade productivity app inspired by tools like Linear
 ### Landing Page
 
 <div align="center">
-<img src="docs/LandingPage.png" alt="Kanban Board Landing Page" width="100%" />
+<img src="doc/LandingPage.png" alt="Kanban Board Landing Page" width="100%" />
 </div>
 
 ### Main Board
 
 <div align="center">
-<img src="docs/MainBoardPage.png" alt="Kanban Board Main Board Page" width="100%" />
+<img src="doc/MainBoardPage.png" alt="Kanban Board Main Board Page" width="100%" />
 </div>
 
 ### Boards Page
@@ -81,7 +81,7 @@ Kanban Board is a portfolio-grade productivity app inspired by tools like Linear
 ### Task Management
 
 <div align="center">
-<img src="docs/taskPage.png" alt="Kanban Task Management Page" width="100%" />
+<img src="doc/taskPage.png" alt="Kanban Task Management Page" width="100%" />
 </div>
 
 ### Light and Dark Themes
@@ -92,8 +92,8 @@ Kanban Board is a portfolio-grade productivity app inspired by tools like Linear
 <th>Dark Theme</th>
 </tr>
 <tr>
-<td><img src="docs/LightTheme.png" alt="Kanban Board Light Theme" width="100%" /></td>
-<td><img src="docs/DarkTheme.png" alt="Kanban Board Dark Theme" width="100%" /></td>
+<td><img src="doc/LightTheme.png" alt="Kanban Board Light Theme" width="100%" /></td>
+<td><img src="doc/DarkTheme.png" alt="Kanban Board Dark Theme" width="100%" /></td>
 </tr>
 </table>
 
