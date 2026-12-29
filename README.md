@@ -7,7 +7,7 @@
 A fast, accessible, production-quality Kanban app built with React, TypeScript and Zustand.
 Drag-and-drop boards, filters, undo, dark mode, and your data stays in your browser.
 
-[**Live Demo**](YOUR-LIVE-URL) · [Features](#features) · [Architecture](#architecture) · [Getting Started](#getting-started)
+[**Live Demo**]([YOUR-LIVE-URL](https://kanban-board-gamma-black.vercel.app/)) · [Features](#features) · [Architecture](#architecture) · [Getting Started](#getting-started)
 
 ![CI](https://github.com/Ganesanpa/kanban-board/actions/workflows/ci.yml/badge.svg)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)
@@ -37,7 +37,6 @@ Drag-and-drop boards, filters, undo, dark mode, and your data stays in your brow
 - [Keyboard and Accessibility](#keyboard-and-accessibility)
 - [Testing](#testing)
 - [Deployment](#deployment)
-- [Roadmap](#roadmap)
 - [Author](#author)
 
 ---
@@ -219,59 +218,6 @@ Code is grouped **by feature**, not by file type. Only genuinely shared code liv
 
 ---
 
-## Architecture
-
-### Normalized state
-
-Boards, columns and tasks are stored as flat lookup tables linked by IDs instead of one nested tree.
-
-```
-boards:  { [id]: Board  { columnIds: string[] } }
-columns: { [id]: Column { taskIds: string[], isDone } }
-tasks:   { [id]: Task   { columnId, boardId, ... } }
-```
-
-Moving a task only touches two `taskIds` arrays. Each `TaskCard` subscribes to its own task, so editing one card re-renders one card.
-
-### Drag preview is local, the store is written once
-
-While dragging, a temporary layout lives in component state. The store is updated a single time on drop through `moveTask`. Pressing Escape simply discards the preview, so there is nothing to undo, and persistence writes once per drop instead of once per pixel.
-
-### Pure logic, tested without a browser
-
-Drag calculations (`dnd.ts`), filtering (`filters.ts`), statistics (`stats.ts`) and integrity checks (`integrity.ts`) are pure functions that take plain data. They are fully unit tested, which matters because jsdom has no layout engine for simulating real drags.
-
-### Storage is untrusted input
-
-Everything read from localStorage passes through two layers:
-
-1. **Zod schemas** validate each entity on its own, including dates, so one bad task does not wipe a board.
-2. **Mark-and-sweep repair** treats boards as roots, keeps everything reachable, fixes dangling references, and drops orphans.
-
-Saved data is **versioned** with a `migrate` hook, so future schema changes upgrade old data automatically. Unreadable data is copied to a backup key before it can be overwritten.
-
-### URL as the source of truth for filters
-
-Search and filters are stored in the query string (`?q=bug&priority=high&sort=due`). That gives shareable links and working back and forward buttons. Updates use `replace`, so typing never floods the history. Stale values, like a deleted label, are sanitized away.
-
-### Filters are a projection
-
-Filtering and sorting only change what is displayed and never write to the store. Clearing them restores your exact manual order. Drag and drop pauses while a view is filtered, because reordering a partial list has no clear meaning.
-
-### Undo without a global history stack
-
-Because state is immutable, holding a reference to a deleted task is a perfect snapshot. Explicit restore actions put items back at their original position and report failure if their parent no longer exists. This avoids a generic undo stack that would also undo renames and drags.
-
-### Design system with semantic tokens
-
-Components use tokens such as `bg-surface` and `text-muted-foreground`, backed by CSS variables with light and dark values. Dark mode is a single class on `<html>`. An inline script in `index.html` applies the saved theme before first paint to prevent a flash.
-
-### Responsive by capability, not only width
-
-Breakpoints are combined with `(pointer: coarse)` for touch-sized targets and `(hover: hover)` for hover-only actions, so a 1024px tablet and a narrow desktop window each get the right behavior from the same DOM.
-
----
-
 ## Data Model
 
 ```ts
@@ -321,16 +267,6 @@ npm run test:run        # all tests
 npm run test:coverage   # with coverage report
 ```
 
-The suite has **180+ tests** in three layers:
-
-- **Unit tests** for pure logic: stores, filters, drag calculations, persistence, integrity repair, schema validation
-- **Component and integration tests** for full user flows: landing page to dashboard, create a board, add and edit a task, delete and undo, persistence across a reload
-- **Accessibility tests** using jest-axe on every page and modal
-
-Tests find elements by role and label, the way a user or screen reader would, so they fail when the real experience breaks. Color contrast cannot be computed in jsdom, so it is checked with Lighthouse.
-
----
-
 ## Deployment
 
 The app is a static single-page build and deploys to any static host.
@@ -344,21 +280,6 @@ The app is a static single-page build and deploys to any static host.
 `vercel.json` rewrites unknown paths to `index.html`, so deep links such as `/boards/...` survive a refresh. For Netlify, `public/_redirects` does the same job.
 
 Every push to `main` runs the CI workflow (typecheck, tests, build) in `.github/workflows/ci.yml`.
-
----
-
-## Roadmap
-
-- [ ] Backend API (FastAPI or Express with a database) behind the existing `services/` layer
-- [ ] Authentication and per-user boards
-- [ ] Real-time collaboration between members
-- [ ] Column drag-and-drop reordering
-- [ ] Task comments and activity log
-- [ ] Import and export boards as JSON
-- [ ] Route-level code splitting if the bundle grows
-- [ ] End-to-end tests with Playwright
-
----
 
 ## Author
 
