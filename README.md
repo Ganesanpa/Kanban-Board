@@ -164,7 +164,7 @@ Kanban Board is a portfolio-grade productivity app inspired by tools like Linear
 ### Installation
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/kanban-board.git
+git clone https://github.com/Ganesanpa/kanban-board.git
 cd kanban-board
 npm install
 npm run dev
@@ -286,8 +286,8 @@ Every push to `main` runs the CI workflow (typecheck, tests, build) in `.github/
 **Ganesan P**
 B.E. Computer Science and Engineering, Mount Zion College of Engineering and Technology
 
-- GitHub: [@YOUR-USERNAME](https://github.com/Ganesanpa)
-- LinkedIn: [YOUR-LINKEDIN](www.linkedin.com/in/ganesan-p-a96614298)
-- Live demo: [YOUR-LIVE-URL](YOUR-LIVE-URL)
+- GitHub: (https://github.com/Ganesanpa)
+- LinkedIn: (www.linkedin.com/in/ganesan-p-a96614298)
+- Live demo:(https://kanban-board-gamma-black.vercel.app/)
 
 If you find this project useful, a star on the repo is appreciated.
