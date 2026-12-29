@@ -7,7 +7,7 @@
 A fast, accessible, production-quality Kanban app built with React, TypeScript and Zustand.
 Drag-and-drop boards, filters, undo, dark mode, and your data stays in your browser.
 
-[**Live Demo**]([YOUR-LIVE-URL](https://kanban-board-gamma-black.vercel.app/)) · [Features](#features) · [Architecture](#architecture) · [Getting Started](#getting-started)
+[**Live Demo**](https://kanban-board-gamma-black.vercel.app/) · [Features](#features) · [Architecture](#architecture) · [Getting Started](#getting-started)
 
 ![CI](https://github.com/Ganesanpa/kanban-board/actions/workflows/ci.yml/badge.svg)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)
